@@ -17,6 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from incidents import views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    path('api/register/', views.register_user, name='register_api'),
+    path('api/login/', views.login_user, name='login_api'),
+    path('api/logout/', views.logout_user, name='logout_api'),
+
 ]
