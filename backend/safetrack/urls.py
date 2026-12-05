@@ -25,5 +25,10 @@ urlpatterns = [
     path('api/register/', views.register_user, name='register_api'),
     path('api/login/', views.login_user, name='login_api'),
     path('api/logout/', views.logout_user, name='logout_api'),
-
+    path('api/reports/', views.report_list, name='report_list'),
+    path('api/my-reports/', views.my_reports, name='my_reports'),
+    path('api/reports/<int:pk>/', views.report_detail, name='report_detail'),
+    path('api/reports/<int:pk>/update/', views.update_report, name='update_report'),
+    path('api/assigned-reports/', views.assigned_reports, name='assigned_reports'),
+   path('api/reports/<int:pk>/delete/', views.delete_report, name='delete_report'),
 ]

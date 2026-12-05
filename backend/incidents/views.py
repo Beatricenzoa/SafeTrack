@@ -1,9 +1,15 @@
 from django.contrib.auth import login, logout, authenticate
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 
-from .serializers import RegisterSerializer
+from .models import Report
+from .serializers import RegisterSerializer, ReportSerializer
+
+
+def is_safety_officer(user):
+     return user.is_superuser or user.groups.filter(name="Safety Officer").exists()
 
 
 # Create your views here.
@@ -48,3 +54,129 @@ def logout_user(request):
         {"message": "Logout successful"},
         status=status.HTTP_200_OK
     )
+
+@api_view(["GET","POST"])
+@permission_classes([IsAuthenticated])
+def report_list(request):
+    if request.method == "GET":
+        if is_safety_officer(request.user):
+            reports = Report.objects.all()
+        else:
+            reports = Report.objects.filter(reporter=request.user)
+        serializer = ReportSerializer(reports, many=True)
+        return Response(serializer.data)
+
+    elif request.method == "POST":
+            serializer = ReportSerializer(data=request.data)
+
+            if serializer.is_valid():
+                serializer.save(reporter=request.user,assigned_to=None)
+                return Response(
+                    serializer.data,
+                    status=status.HTTP_201_CREATED
+                )
+
+            return Response(
+                serializer.errors,
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def my_reports(request):
+    reports = Report.objects.filter(reporter=request.user)
+    serializer = ReportSerializer(reports, many=True)
+
+    return Response(serializer.data)
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def assigned_reports(request):
+    reports = Report.objects.filter(assigned_to=request.user)
+
+    serializer = ReportSerializer(reports, many=True)
+
+    return Response(serializer.data)
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def report_detail(request, pk):
+    try:
+        report = Report.objects.get(
+            pk=pk,
+            reporter=request.user
+        )
+    except Report.DoesNotExist:
+        return Response(
+            {"error": "Report not found"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    serializer = ReportSerializer(report)
+    return Response(serializer.data)
+
+
+@api_view(["PUT", "PATCH"])
+@permission_classes([IsAuthenticated])
+def update_report(request, pk):
+
+    try:
+        report = Report.objects.get(pk=pk)
+    except Report.DoesNotExist:
+        return Response(
+            {"error": "Report not found"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+    if not is_safety_officer(request.user) and report.assigned_to != request.user:
+        return Response(
+            {"error": "You are not authorized to update this report"},
+            status=status.HTTP_403_FORBIDDEN
+        )
+    if not is_safety_officer(request.user):
+        if set(request.data.keys()) - {"status"}:
+            return Response(
+                {"error": "You can only update the report status"},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+    serializer = ReportSerializer(
+        report,
+        data=request.data,
+        partial=True
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+
+    return Response(
+        serializer.errors,
+        status=status.HTTP_400_BAD_REQUEST
+    )
+
+
+@api_view(["DELETE"])
+@permission_classes([IsAuthenticated])
+def delete_report(request, pk):
+
+    if not is_safety_officer(request.user):
+        return Response(
+            {"error": "You are not authorized to delete reports"},
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    try:
+        report = Report.objects.get(pk=pk)
+    except Report.DoesNotExist:
+        return Response(
+            {"error": "Report not found"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    report.delete()
+
+    return Response(
+        {"message": "Report deleted successfully"},
+        status=status.HTTP_200_OK
+    )
+

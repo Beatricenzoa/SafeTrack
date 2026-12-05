@@ -3,10 +3,19 @@ from rest_framework import serializers
 from .models import Report
 
 class ReportSerializer(serializers.ModelSerializer):
+    reporter_name = serializers.CharField(
+        source="reporter.get_full_name",
+        read_only=True
+    )
+    assigned_to_name = serializers.CharField(
+        source="assigned_to.get_full_name",
+        read_only=True
+    )
 
     class Meta:
         model = Report
         fields = "__all__"
+        read_only_fields = ["reporter"]
 
 class RegisterSerializer(serializers.ModelSerializer):
 
