@@ -50,15 +50,6 @@
     color: #17A6A1;
 }
 
-
-/* Footer */
-
-.custom-footer {
-  background-color: var(--primary);
-  color: var(--white);
-  font-size: 14px;
-}
-
 /* Main application layout */
 
 .app-container {
@@ -69,4 +60,73 @@
 
 .app-container > .container {
   flex: 1;
+}
+
+/* Footer */
+
+.custom-footer {
+  background-color: var(--primary);
+  color: var(--white);
+  font-size: 14px;
+}
+
+/* Custom Buttons */
+
+.custom-btn {
+    background-color: var(--secondary);
+    color: #FFFFFF;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.custom-btn:hover {
+    background-color: #128783;
+    color: #FFFFFF;
+}
+ /* Authentication Links */
+
+.auth-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.auth-link:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+}
+
+/* Password Visibility */
+.input-group:focus-within {
+    border-radius: 6px;
+    box-shadow: 0 0 0 3px rgba(23, 166, 161, 0.2);
+}
+
+.input-group .form-control:focus {
+    box-shadow: none;
+    border-color: var(--secondary);
+}
+
+.input-group:focus-within .password-toggle {
+    border-color: var(--secondary);
+}
+.input-group .form-control {
+    border-right: none;
+}
+
+.password-toggle {
+    background-color: #FFFFFF;
+    color: var(--primary);
+    border: 1px solid #DEE2E6;
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+    padding: 0 14px;
+}
+.password-toggle:hover,
+.password-toggle:focus {
+    background-color: #FFFFFF !important;
+    color: var(--secondary);
+    border-color: #DEE2E6;
+    box-shadow: none;
 }
