@@ -50,6 +50,27 @@
     color: #17A6A1;
 }
 
+/* User account in navbar */
+
+.user-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-initials {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #17A6A1;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
 /* Main application layout */
 
 .app-container {

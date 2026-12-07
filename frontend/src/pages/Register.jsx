@@ -3,8 +3,42 @@ import {useState} from "react";
 
 function Register() {
     const [showPassword, setShowPassword] = useState(false)
+    const [formData, setFormData] = useState({
+        first_name: "",
+        last_name: "",
+        email: "",
+        username: "",
+        password: ""
+    })
+    const [message, setMessage] = useState("")
+    const handleSubmit = async (e) => {
+    e.preventDefault()
+
+    try {
+        const response = await fetch("http://localhost:8000/api/login/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formData)
+        })
+
+        const data = await response.json()
+
+        if (response.ok) {
+            setMessage(data.message)
+        } else {
+            const errors = Object.values(data).flat()
+            setMessage(errors[0] || "Registration failed. Please check your details.")
+        }
+
+    } catch (error) {
+        setMessage("Unable to connect to the server. Please try again.")
+    }
+}
+
     return (
-        <div className="row justify-content-center">
+        <div className="row justify-content-center mb-5">
             <div className="col-md-7 col-lg-6">
 
                 <div className="card shadow-sm border-0 p-4">
@@ -16,7 +50,12 @@ function Register() {
                         </p>
                     </div>
 
-                    <form>
+                    <form onSubmit={handleSubmit}>
+                        {message && (
+                            <div className="alert alert-info text-center">
+                                {message}
+                            </div>
+                        )}
                         <div className="row">
                             <div className="col-md-6 mb-3">
                                 <label className="form-label">First Name</label>
@@ -24,7 +63,12 @@ function Register() {
                                     type="text"
                                     className="form-control"
                                     placeholder="Enter your first name"
-                                     required
+                                    value={formData.first_name}
+                                    onChange={(e) => setFormData({
+                                        ...formData,
+                                        first_name: e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1)
+                                    })}
+                                    required
                                 />
                             </div>
 
@@ -34,7 +78,12 @@ function Register() {
                                     type="text"
                                     className="form-control"
                                     placeholder="Enter your last name"
-                                     required
+                                    value={formData.last_name}
+                                    onChange={(e) => setFormData({
+                                        ...formData,
+                                        last_name: e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1)
+                                    })}
+                                    required
                                 />
                             </div>
                         </div>
@@ -46,7 +95,9 @@ function Register() {
                                 type="email"
                                 className="form-control"
                                 placeholder="Enter your email address"
-                                 required
+                                value={formData.email}
+                                onChange={(e) => setFormData({...formData, email: e.target.value})}
+                                required
                             />
                         </div>
 
@@ -56,7 +107,9 @@ function Register() {
                                 type="text"
                                 className="form-control"
                                 placeholder="Choose a username"
-                                 required
+                                value={formData.username}
+                                onChange={(e) => setFormData({...formData, username: e.target.value})}
+                                required
                             />
                         </div>
 
@@ -69,7 +122,9 @@ function Register() {
                                     type={showPassword ? "text" : "password"}
                                     className="form-control"
                                     placeholder="Create a password"
-                                     required
+                                    value={formData.password}
+                                    onChange={(e) => setFormData({...formData, password: e.target.value})}
+                                    required
                                 />
 
                                 <button

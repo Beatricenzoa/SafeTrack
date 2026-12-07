@@ -1,10 +1,40 @@
-import {Link} from 'react-router'
+import {Link, useNavigate} from 'react-router'
 import {useState} from "react";
 
 function Login() {
+    const navigate = useNavigate()
     const [showPassword, setShowPassword] = useState(false)
+    const [formData, setFormData] = useState({
+        username: "",
+        password: ""
+    })
+    const [message, setMessage] = useState("")
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        try {
+            const response = await fetch("http://localhost:8000/api/login/", {
+                credentials: "include",
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            })
+
+            const data = await response.json()
+
+            if (response.ok) {
+                setMessage(data.message)
+                navigate("/")
+            } else {
+                setMessage(data.error)
+            }
+        } catch (error) {
+            setMessage("Unable to connect to the server. Please try again.")
+        }
+    }
     return (
-        <div className="row justify-content-center">
+        <div className="row justify-content-center mb-5">
             <div className="col-md-6 col-lg-5">
 
                 <div className="card shadow-sm border-0 p-4">
@@ -16,7 +46,12 @@ function Login() {
                         </p>
                     </div>
 
-                    <form>
+                    <form onSubmit={handleSubmit}>
+                        {message && (
+                            <div className="alert alert-info text-center">
+                                {message}
+                            </div>
+                        )}
                         <div className="mb-3">
                             <label className="form-label">
                                 Username
@@ -25,7 +60,9 @@ function Login() {
                                 type="text"
                                 className="form-control"
                                 placeholder="Enter your username"
-                                 required
+                                value={formData.username}
+                                onChange={(e) => setFormData({...formData, username: e.target.value})}
+                                required
                             />
                         </div>
 
@@ -38,7 +75,9 @@ function Login() {
                                     type={showPassword ? "text" : "password"}
                                     className="form-control"
                                     placeholder="Enter your password"
-                                     required
+                                    value={formData.password}
+                                    onChange={(e) => setFormData({...formData, password: e.target.value})}
+                                    required
                                 />
 
                                 <button

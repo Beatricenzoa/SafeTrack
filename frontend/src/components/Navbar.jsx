@@ -1,6 +1,65 @@
-import {Link} from 'react-router'
+import {Link, useLocation, useNavigate} from 'react-router'
+import {useEffect, useState} from "react";
 
 function Navbar() {
+    const navigate = useNavigate()
+    const location = useLocation()
+    const [user, setUser] = useState(null)
+    const initials = user ? `${user.first_name.charAt(0)}${user.last_name.charAt(0)}`.toUpperCase() : ""
+    useEffect(() => {
+        const fetchUser = async () => {
+            try {
+                const response = await fetch("http://localhost:8000/api/user/", {
+                    credentials: "include"
+                })
+
+                if (response.ok) {
+                    const data = await response.json()
+                    setUser(data)
+                } else {
+                    setUser(null)
+                }
+
+            } catch (error) {
+                setUser(null)
+            }
+        }
+
+        fetchUser()
+    }, [location])
+    const handleLogout = async () => {
+        try {
+            // First, obtain the CSRF cookie
+            await fetch("http://localhost:8000/api/csrf/", {
+                credentials: "include"
+            })
+
+            // Read the CSRF token from the browser cookie
+            const csrfToken = document.cookie
+                .split("; ")
+                .find(row => row.startsWith("csrftoken="))
+                ?.split("=")[1]
+
+            // Send the logout request
+            const response = await fetch("http://localhost:8000/api/logout/", {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrfToken
+                }
+            })
+
+            if (response.ok) {
+                navigate("/login")
+            } else {
+                alert("Logout failed. Please try again.")
+            }
+
+        } catch (error) {
+            alert("Unable to connect to the server.")
+        }
+    }
     return (
         <nav className="navbar navbar-expand-lg navbar-dark custom-navbar">
             <div className="container">
@@ -59,32 +118,61 @@ function Navbar() {
 
                         {/* Account dropdown */}
                         <li className="nav-item dropdown">
+
                             <a
-                                className="nav-link dropdown-toggle"
+                                className="nav-link dropdown-toggle d-flex align-items-center gap-2"
                                 href="#"
                                 role="button"
                                 data-bs-toggle="dropdown"
+                                aria-expanded="false"
                             >
-                                Account
+                                {user ? (
+                                    <span className="user-account">
+                                        <span className="user-initials">{initials}</span>
+                                        <span>{user.first_name}</span>
+                                    </span>
+                                ) : (
+                                    "Account"
+                                )}
                             </a>
 
                             <ul className="dropdown-menu dropdown-menu-end">
-                                <li>
-                                    <Link className="dropdown-item" to="/profile">
-                                        My Profile
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link className="dropdown-item" to="/login">
-                                        Login
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link className="dropdown-item" to="/register">
-                                        Register
-                                    </Link>
-                                </li>
+
+                                {user ? (
+                                    <>
+                                        <li>
+                                            <Link className="dropdown-item" to="/profile">
+                                                My Profile
+                                            </Link>
+                                        </li>
+
+                                        <li>
+                                            <button
+                                                className="dropdown-item"
+                                                onClick={handleLogout}
+                                            >
+                                                Logout
+                                            </button>
+                                        </li>
+                                    </>
+                                ) : (
+                                    <>
+                                        <li>
+                                            <Link className="dropdown-item" to="/login">
+                                                Login
+                                            </Link>
+                                        </li>
+
+                                        <li>
+                                            <Link className="dropdown-item" to="/register">
+                                                Register
+                                            </Link>
+                                        </li>
+                                    </>
+                                )}
+
                             </ul>
+
                         </li>
 
                     </ul>

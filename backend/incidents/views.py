@@ -1,4 +1,5 @@
 from django.contrib.auth import login, logout, authenticate
+from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -9,7 +10,7 @@ from .serializers import RegisterSerializer, ReportSerializer
 
 
 def is_safety_officer(user):
-     return user.is_superuser or user.groups.filter(name="Safety Officer").exists()
+    return user.is_superuser or user.groups.filter(name="Safety Officer").exists()
 
 
 # Create your views here.
@@ -29,6 +30,7 @@ def register_user(request):
         status=status.HTTP_400_BAD_REQUEST
     )
 
+
 @api_view(["POST"])
 def login_user(request):
     username = request.data.get("username")
@@ -46,6 +48,7 @@ def login_user(request):
             status=status.HTTP_400_BAD_REQUEST
         )
 
+
 @api_view(["POST"])
 def logout_user(request):
     logout(request)
@@ -55,7 +58,8 @@ def logout_user(request):
         status=status.HTTP_200_OK
     )
 
-@api_view(["GET","POST"])
+
+@api_view(["GET", "POST"])
 @permission_classes([IsAuthenticated])
 def report_list(request):
     if request.method == "GET":
@@ -67,19 +71,24 @@ def report_list(request):
         return Response(serializer.data)
 
     elif request.method == "POST":
-            serializer = ReportSerializer(data=request.data)
+        serializer = ReportSerializer(data=request.data)
 
-            if serializer.is_valid():
-                serializer.save(reporter=request.user,assigned_to=None)
-                return Response(
-                    serializer.data,
-                    status=status.HTTP_201_CREATED
-                )
-
+        if serializer.is_valid():
+            serializer.save(reporter=request.user, assigned_to=None)
             return Response(
-                serializer.errors,
-                status=status.HTTP_400_BAD_REQUEST
+                serializer.data,
+                status=status.HTTP_201_CREATED
             )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    return Response(
+        {"error": "Method not allowed"},
+        status=status.HTTP_405_METHOD_NOT_ALLOWED
+    )
+
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
@@ -89,6 +98,7 @@ def my_reports(request):
 
     return Response(serializer.data)
 
+
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def assigned_reports(request):
@@ -97,6 +107,7 @@ def assigned_reports(request):
     serializer = ReportSerializer(reports, many=True)
 
     return Response(serializer.data)
+
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
@@ -119,7 +130,6 @@ def report_detail(request, pk):
 @api_view(["PUT", "PATCH"])
 @permission_classes([IsAuthenticated])
 def update_report(request, pk):
-
     try:
         report = Report.objects.get(pk=pk)
     except Report.DoesNotExist:
@@ -158,7 +168,6 @@ def update_report(request, pk):
 @api_view(["DELETE"])
 @permission_classes([IsAuthenticated])
 def delete_report(request, pk):
-
     if not is_safety_officer(request.user):
         return Response(
             {"error": "You are not authorized to delete reports"},
@@ -180,3 +189,17 @@ def delete_report(request, pk):
         status=status.HTTP_200_OK
     )
 
+
+@ensure_csrf_cookie
+@api_view(["GET"])
+def csrf_token(request):
+    return Response({"message": "CSRF cookie set"})
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def current_user(request):
+    return Response({
+        "first_name": request.user.first_name,
+        "last_name": request.user.last_name,
+        "username": request.user.username,
+    })

@@ -30,5 +30,7 @@ urlpatterns = [
     path('api/reports/<int:pk>/', views.report_detail, name='report_detail'),
     path('api/reports/<int:pk>/update/', views.update_report, name='update_report'),
     path('api/assigned-reports/', views.assigned_reports, name='assigned_reports'),
-   path('api/reports/<int:pk>/delete/', views.delete_report, name='delete_report'),
+    path('api/reports/<int:pk>/delete/', views.delete_report, name='delete_report'),
+    path('api/csrf/', views.csrf_token, name='csrf_token'),
+    path('api/user/', views.current_user, name='current_user'),
 ]
