@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {useNavigate, useParams} from "react-router";
+import {useLocation, useNavigate, useParams} from "react-router";
 
 
 function ReportDetails() {
@@ -8,6 +8,7 @@ function ReportDetails() {
     const [error, setError] = useState("");
     const {id} = useParams();
     const navigate = useNavigate();
+    const location = useLocation();
     useEffect(() => {
         const fetchReport = async () => {
             try {
@@ -119,7 +120,7 @@ function ReportDetails() {
             <button
                 type="button"
                 className="btn custom-btn mt-3"
-                onClick={() => navigate("/my-reports")}
+                onClick={() => navigate(location.state?.from || "/my-reports")}
             >
                 <i className="bi bi-arrow-left me-2"></i>
                 Back to My Reports

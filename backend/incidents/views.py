@@ -113,10 +113,14 @@ def assigned_reports(request):
 @permission_classes([IsAuthenticated])
 def report_detail(request, pk):
     try:
-        report = Report.objects.get(
-            pk=pk,
-            reporter=request.user
-        )
+        if is_safety_officer(request.user):
+            report = Report.objects.get(pk=pk)
+        else:
+            report = Report.objects.get(
+                pk=pk,
+                reporter=request.user
+            )
+
     except Report.DoesNotExist:
         return Response(
             {"error": "Report not found"},
@@ -202,4 +206,5 @@ def current_user(request):
         "first_name": request.user.first_name,
         "last_name": request.user.last_name,
         "username": request.user.username,
+        "is_safety_officer": is_safety_officer(request.user),
     })

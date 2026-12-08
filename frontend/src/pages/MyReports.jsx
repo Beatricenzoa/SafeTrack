@@ -170,7 +170,7 @@ function MyReports() {
                             <p className="text-muted">
                                 You haven't submitted any reports yet.
                             </p>
-                            <Link to="/submit-report" className="btn btn-primary">
+                            <Link to="/submit-report" className="btn custom-btn">
                                 Submit a Report
                             </Link>
                         </>
