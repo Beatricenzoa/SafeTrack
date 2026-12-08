@@ -107,7 +107,7 @@ function SubmitReport() {
                             {showReportsButton && (
                                 <button
                                     type="button"
-                                    className="btn btn-outline-primary mb-3"
+                                    className="btn custom-btn mb-3"
                                     onClick={() => navigate("/my-reports")}
                                 >
                                     View My Reports
