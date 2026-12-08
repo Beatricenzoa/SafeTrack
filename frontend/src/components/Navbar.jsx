@@ -108,6 +108,11 @@ function Navbar() {
                                         My Reports
                                     </Link>
                                 </li>
+                                <li>
+                                    <Link className="dropdown-item" to="/assigned-reports">
+                                        Assigned to Me
+                                    </Link>
+                                </li>
                                 {user?.is_safety_officer && (
                                     <li>
                                         <Link className="dropdown-item" to="/all-reports">

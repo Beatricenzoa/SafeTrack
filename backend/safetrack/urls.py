@@ -33,4 +33,5 @@ urlpatterns = [
     path('api/reports/<int:pk>/delete/', views.delete_report, name='delete_report'),
     path('api/csrf/', views.csrf_token, name='csrf_token'),
     path('api/user/', views.current_user, name='current_user'),
+    path('api/employees/', views.employee_list, name='employee_list'),
 ]

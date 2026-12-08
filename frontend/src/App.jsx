@@ -10,6 +10,7 @@ import MyReports from "./pages/MyReports.jsx";
 import AllReports from "./pages/AllReports.jsx";
 import ReportDetails from "./pages/ReportDetails.jsx";
 import Profile from "./pages/Profile.jsx";
+import AssignedReports from "./pages/AssignedReports.jsx";
 
 function App() {
     return (
@@ -26,6 +27,7 @@ function App() {
                     <Route path="/all-reports" element={<AllReports />} />
                     <Route path="/reports/:id" element={<ReportDetails />} />
                     <Route path="/profile" element={<Profile />} />
+                    <Route path="/assigned-reports" element={<AssignedReports />} />
                 </Routes>
             </div>
 

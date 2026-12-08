@@ -1,4 +1,4 @@
-from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth import login, logout, authenticate, get_user_model
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
@@ -111,15 +111,53 @@ def assigned_reports(request):
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
+def employee_list(request):
+    if not is_safety_officer(request.user):
+        return Response(
+            {"error": "You are not authorized to view employees"},
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    User = get_user_model()
+
+    employees = User.objects.filter(
+        is_active=True
+    ).exclude(
+        is_superuser=True
+    ).exclude(
+        groups__name="Safety Officer"
+    ).distinct()
+
+    employee_data = [
+        {
+            "id": employee.id,
+            "first_name": employee.first_name,
+            "last_name": employee.last_name,
+            "username": employee.username
+        }
+        for employee in employees
+    ]
+
+    return Response(employee_data)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def report_detail(request, pk):
     try:
         if is_safety_officer(request.user):
             report = Report.objects.get(pk=pk)
         else:
-            report = Report.objects.get(
-                pk=pk,
-                reporter=request.user
-            )
+            report = Report.objects.get(pk=pk)
+
+            if (
+                    report.reporter != request.user
+                    and report.assigned_to != request.user
+            ):
+                return Response(
+                    {"error": "You are not authorized to view this report"},
+                    status=status.HTTP_403_FORBIDDEN
+                )
 
     except Report.DoesNotExist:
         return Response(
@@ -158,6 +196,15 @@ def update_report(request, pk):
         data=request.data,
         partial=True
     )
+
+    if "assigned_to" in request.data:
+        assigned_to = request.data.get("assigned_to")
+
+        if assigned_to and str(assigned_to) == str(report.reporter.id):
+            return Response(
+                {"error": "A report cannot be assigned to its reporter."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
     if serializer.is_valid():
         serializer.save()
@@ -199,10 +246,12 @@ def delete_report(request, pk):
 def csrf_token(request):
     return Response({"message": "CSRF cookie set"})
 
+
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def current_user(request):
     return Response({
+        "id": request.user.id,
         "first_name": request.user.first_name,
         "last_name": request.user.last_name,
         "username": request.user.username,

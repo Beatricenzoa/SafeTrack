@@ -197,6 +197,9 @@ function AllReports() {
                                 <p className="mb-2">
                                     <strong>Reported by:</strong> {report.reporter_name}
                                 </p>
+                                <p className="mb-2">
+                                    <strong>Assigned to:</strong> {report.assigned_to_name || "Unassigned"}
+                                </p>
 
                                 <p className="card-text report-description">
                                     {report.description}
