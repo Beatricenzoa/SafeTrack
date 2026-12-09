@@ -90,9 +90,12 @@ function Login() {
                             </div>
                         </div>
                         <div className="text-center mb-3">
-                            <Link to="/forgot-password" className="auth-link small">
+                            <a
+                                href="http://localhost:8000/password-reset/"
+                                className="auth-link small"
+                            >
                                 Forgot Password?
-                            </Link>
+                            </a>
                         </div>
 
                         <button
