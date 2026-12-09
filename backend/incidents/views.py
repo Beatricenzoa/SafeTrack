@@ -1,10 +1,11 @@
 from django.contrib.auth import login, logout, authenticate, get_user_model
 from django.views.decorators.csrf import ensure_csrf_cookie
+from rest_framework import status
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-from rest_framework import status
-
 from .models import Report
 from .serializers import RegisterSerializer, ReportSerializer
 
@@ -247,13 +248,46 @@ def csrf_token(request):
     return Response({"message": "CSRF cookie set"})
 
 
-@api_view(["GET"])
+@api_view(["GET", "PATCH"])
 @permission_classes([IsAuthenticated])
 def current_user(request):
+    user = request.user
+
+    if request.method == "PATCH":
+
+        first_name = request.data.get("first_name", user.first_name)
+        last_name = request.data.get("last_name", user.last_name)
+        email = request.data.get("email", user.email)
+
+        # Validate email
+        try:
+            validate_email(email)
+        except ValidationError:
+            return Response(
+                {"error": "Please enter a valid email address."},
+                status=400
+            )
+
+        # Check for duplicate email
+        if user.__class__.objects.filter(email__iexact=email).exclude(
+                id=user.id
+        ).exists():
+            return Response(
+                {"error": "This email address is already in use."},
+                status=400
+            )
+
+        user.first_name = first_name.strip()
+        user.last_name = last_name.strip()
+        user.email = email.strip()
+
+        user.save()
+
     return Response({
-        "id": request.user.id,
-        "first_name": request.user.first_name,
-        "last_name": request.user.last_name,
-        "username": request.user.username,
-        "is_safety_officer": is_safety_officer(request.user),
+        "id": user.id,
+        "first_name": user.first_name,
+        "last_name": user.last_name,
+        "username": user.username,
+        "email": user.email,
+        "is_safety_officer": is_safety_officer(user),
     })
