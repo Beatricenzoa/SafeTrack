@@ -8,6 +8,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from .models import Report
 from .serializers import RegisterSerializer, ReportSerializer
+from django.middleware.csrf import get_token
 
 
 def is_safety_officer(user):
@@ -242,10 +243,16 @@ def delete_report(request, pk):
     )
 
 
+
 @ensure_csrf_cookie
 @api_view(["GET"])
 def csrf_token(request):
-    return Response({"message": "CSRF cookie set"})
+    token = get_token(request)
+
+    return Response({
+        "message": "CSRF cookie set",
+        "csrfToken": token
+    })
 
 
 @api_view(["GET", "PATCH"])

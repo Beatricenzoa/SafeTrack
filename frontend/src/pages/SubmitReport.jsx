@@ -35,13 +35,17 @@ function SubmitReport() {
     const handleSubmit = async (e) => {
         e.preventDefault()
         try {
-            await fetch(`${API_BASE_URL}/api/csrf/`, {
+            const csrfResponse = await fetch(`${API_BASE_URL}/api/csrf/`, {
                 credentials: "include"
             })
-            const csrfToken = document.cookie
-                .split("; ")
-                .find(row => row.startsWith("csrftoken="))
-                ?.split("=")[1]
+
+            const csrfData = await csrfResponse.json()
+            const csrfToken = csrfData.csrfToken
+
+            if (!csrfResponse.ok || !csrfToken) {
+                setMessage("Unable to obtain security token. Please try again.")
+                return
+            }
             if (!csrfToken) {
                 alert("Security token not found. Please refresh the page and try again.")
                 return
