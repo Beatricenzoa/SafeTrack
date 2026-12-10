@@ -4,6 +4,10 @@ SafeTrack is a web-based workplace safety reporting and tracking system designed
 
 The system provides employees with a simple way to submit safety reports while enabling Safety Officers and administrators to manage reports, assign responsibilities and monitor their progress.
 
+**Live Application:** https://safetrack-frontend-ap3a.onrender.com/
+
+**Backend API:** https://safetrack-backend-d5ba.onrender.com/
+
 ## 1. Project Objectives
 
 - Simplify workplace hazard and incident reporting.
@@ -70,14 +74,18 @@ The system provides employees with a simple way to submit safety reports while e
 - Django
 - Django REST Framework
 - Django CORS Headers
+- Gunicorn
 
 ### Database
-- SQLite
+- SQLite – Local development.
+- PostgreSQL – Production deployment.
 
-### Development Tools
+### Deployment and Development Tools
+- Render
 - Git and GitHub
 - PyCharm
 - Visual Studio Code
+- Node.js and npm
 
 ## 5. Project Structure
 
@@ -96,6 +104,7 @@ SafeTrack/
 │   │   ├── assets/
 │   │   ├── components/
 │   │   ├── pages/
+│   │   ├── api.js
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   └── main.jsx
@@ -106,7 +115,7 @@ SafeTrack/
 └── README.md
 ```
 
-## 6. Installation and Setup
+## 6. Installation and Local Setup
 
 ### Prerequisites
 
@@ -131,13 +140,13 @@ Navigate to the backend directory:
 cd backend
 ```
 
-Create and activate a virtual environment:
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Windows:
+Activate the virtual environment on Windows:
 
 ```bash
 .venv\Scripts\activate
@@ -157,15 +166,18 @@ Add the following variables:
 
 ```env
 DJANGO_SECRET_KEY=your-django-secret-key
+DEBUG=True
 EMAIL_HOST_USER=your-email@gmail.com
 EMAIL_HOST_PASSWORD=your-gmail-app-password
 ```
 
 Replace the placeholder values with your own credentials.
 
-**Important:** Never upload your `.env` file or expose your secret keys and email credentials on GitHub.
+**Important:** Never upload your `.env` file or expose secret keys, database credentials or email passwords on GitHub.
 
 ### Step 4: Database Setup
+
+Local development uses SQLite by default.
 
 Run the migrations:
 
@@ -187,7 +199,7 @@ python manage.py runserver
 
 The backend will run at:
 
-`http://127.0.0.1:8000/`
+http://127.0.0.1:8000/
 
 ### Step 6: Frontend Setup
 
@@ -211,7 +223,21 @@ npm run dev
 
 The frontend will run at:
 
-`http://localhost:5173/`
+http://localhost:5173/
+
+### Step 7: Frontend API Configuration
+
+The frontend uses `src/api.js` to centralise the backend API URL.
+
+```javascript
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+
+export default API_BASE_URL
+```
+
+For local development, the application uses the local Django server by default.
+
+For production, configure the `VITE_API_URL` environment variable with the deployed backend URL.
 
 ## 7. Email Configuration
 
@@ -221,13 +247,62 @@ Configure your Gmail account using a Google App Password rather than your normal
 
 Keep all email credentials inside the backend `.env` file.
 
-## 8. Database
+## 8. Database Configuration
 
-SafeTrack currently uses SQLite as its development database.
+SafeTrack uses different databases depending on the environment:
 
-Database migrations are managed through Django's migration system.
+- **Development:** SQLite.
+- **Production:** PostgreSQL.
 
-## 9. Future Improvements
+Django database migrations are managed through Django's migration system.
+
+The production database connection is configured using the `DATABASE_URL` environment variable.
+
+## 9. Deployment
+
+SafeTrack is deployed using Render.
+
+### Frontend Deployment
+
+- Service type: Static Site
+- Root directory: `frontend`
+- Build command: `npm install && npm run build`
+- Publish directory: `dist`
+
+### Backend Deployment
+
+- Service type: Web Service
+- Root directory: `backend`
+- Runtime: Python
+- Start command:
+
+```bash
+python manage.py migrate && gunicorn safetrack.wsgi:application
+```
+
+### Production Environment Variables
+
+Configure the required environment variables in Render rather than committing credentials to GitHub.
+
+Examples include:
+
+- `DATABASE_URL`
+- `DJANGO_SECRET_KEY`
+- `DEBUG`
+- `EMAIL_HOST_USER`
+- `EMAIL_HOST_PASSWORD`
+- `ALLOWED_HOSTS`
+- `CSRF_TRUSTED_ORIGINS`
+
+The frontend also requires:
+
+```env
+VITE_API_URL=https://safetrack-backend-d5ba.onrender.com
+```
+
+The backend must allow the deployed frontend origin through its CORS and CSRF trusted-origin settings.
+
+## 10. Future Improvements
 
 Potential enhancements beyond the current MVP include:
 
@@ -238,14 +313,18 @@ Potential enhancements beyond the current MVP include:
 
 These enhancements are planned for future development and are not part of the current MVP.
 
-## 10. Project Status
+## 11. Project Status
 
-**Status: MVP Development Completed – Preparing for Deployment**
+**Status: MVP Completed – Deployed on Render**
 
 SafeTrack currently provides core workplace hazard and incident reporting, report management, role-based permissions and user account functionality.
 
-## 11. Author
+The application is deployed with a React frontend, Django REST Framework backend and PostgreSQL production database.
+
+## 12. Author
 
 Developed as a workplace safety reporting and tracking project.
 
-**GitHub:** [Beatricenzoa](https://github.com/Beatricenzoa)
+**GitHub:** https://github.com/Beatricenzoa/SafeTrack
+
+**Live Application:** https://safetrack-frontend-ap3a.onrender.com/

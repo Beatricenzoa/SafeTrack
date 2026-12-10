@@ -1,3 +1,4 @@
+import API_BASE_URL from '../api'
 import {useLocation, useNavigate} from "react-router";
 import {useEffect, useState} from "react";
 
@@ -26,7 +27,7 @@ function Dashboard() {
         const fetchReports = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:8000/api/reports/",
+                    `${API_BASE_URL}/api/reports/`,
                     {
                         credentials: "include"
                     }
@@ -54,7 +55,7 @@ function Dashboard() {
     useEffect(() => {
         const fetchUser = async () => {
             try {
-                const response = await fetch("http://localhost:8000/api/user/", {
+                const response = await fetch(`${API_BASE_URL}/api/user/`, {
                     credentials: "include"
                 });
 

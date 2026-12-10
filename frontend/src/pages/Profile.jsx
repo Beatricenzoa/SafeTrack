@@ -1,4 +1,4 @@
-
+import API_BASE_URL from '../api'
 import { useEffect, useState } from "react";
 import "./profile.css";
 
@@ -20,7 +20,7 @@ function Profile() {
         const fetchUser = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:8000/api/user/",
+                    `${API_BASE_URL}/api/user/`,
                     { credentials: "include" }
                 );
 
@@ -98,7 +98,7 @@ function Profile() {
 
         try {
             // Request a CSRF cookie before updating the profile.
-            await fetch("http://localhost:8000/api/csrf/", {
+            await fetch(`${API_BASE_URL}/api/csrf/`, {
                 credentials: "include"
             });
 
@@ -113,7 +113,7 @@ function Profile() {
             }
 
             const response = await fetch(
-                "http://localhost:8000/api/user/",
+                `${API_BASE_URL}/api/user/`,
                 {
                     method: "PATCH",
                     credentials: "include",

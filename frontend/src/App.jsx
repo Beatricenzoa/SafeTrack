@@ -1,3 +1,4 @@
+import API_BASE_URL from './api'
 import {useEffect, useState} from 'react'
 import {Route, Routes, Navigate} from 'react-router'
 import Navbar from './components/Navbar'
@@ -20,7 +21,7 @@ function ProtectedRoute({children}) {
     const [error, setError] = useState(false)
 
     useEffect(() => {
-        fetch('http://localhost:8000/api/user/', {
+        fetch(`${API_BASE_URL}/api/user/`, {
             credentials: 'include'
         })
             .then(response => {

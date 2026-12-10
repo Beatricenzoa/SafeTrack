@@ -1,3 +1,4 @@
+import API_BASE_URL from '../api'
 import {useEffect, useState} from "react";
 import {Link, useNavigate} from "react-router";
 
@@ -15,7 +16,7 @@ function AllReports() {
         const fetchReports = async () => {
             try {
                 // First, check the logged-in user's role
-                const userResponse = await fetch("http://localhost:8000/api/user/", {
+                const userResponse = await fetch(`${API_BASE_URL}/api/user/`, {
                     credentials: "include"
                 });
 
@@ -37,7 +38,7 @@ function AllReports() {
                 }
 
                 // Only Safety Officers can proceed to fetch all reports
-                const response = await fetch("http://localhost:8000/api/reports/", {
+                const response = await fetch(`${API_BASE_URL}/api/reports/`, {
                     credentials: "include"
                 });
 

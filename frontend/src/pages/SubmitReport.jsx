@@ -1,3 +1,4 @@
+import API_BASE_URL from '../api'
 import {useEffect, useRef, useState} from "react";
 import {useNavigate} from "react-router";
 
@@ -34,7 +35,7 @@ function SubmitReport() {
     const handleSubmit = async (e) => {
         e.preventDefault()
         try {
-            await fetch("http://localhost:8000/api/csrf/", {
+            await fetch(`${API_BASE_URL}/api/csrf/`, {
                 credentials: "include"
             })
             const csrfToken = document.cookie
@@ -45,7 +46,7 @@ function SubmitReport() {
                 alert("Security token not found. Please refresh the page and try again.")
                 return
             }
-            const response = await fetch("http://localhost:8000/api/reports/", {
+            const response = await fetch(`${API_BASE_URL}/api/reports/`, {
                 method: "POST",
                 credentials: "include",
                 headers: {

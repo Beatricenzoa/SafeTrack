@@ -1,4 +1,4 @@
-
+import API_BASE_URL from '../api'
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
@@ -11,7 +11,7 @@ function AssignedReports() {
         const fetchAssignedReports = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:8000/api/assigned-reports/",
+                    `${API_BASE_URL}/api/assigned-reports/`,
                     {
                         credentials: "include"
                     }

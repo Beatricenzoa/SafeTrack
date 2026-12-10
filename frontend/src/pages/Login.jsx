@@ -1,3 +1,4 @@
+import API_BASE_URL from '../api'
 import {Link, useLocation, useNavigate} from 'react-router'
 import {useState} from "react";
 
@@ -16,7 +17,7 @@ function Login() {
         e.preventDefault()
         setMessage("")
         try {
-            const response = await fetch("http://localhost:8000/api/login/", {
+            const response = await fetch(`${API_BASE_URL}/api/login/`, {
                 credentials: "include",
                 method: "POST",
                 headers: {
@@ -97,7 +98,7 @@ function Login() {
                         </div>
                         <div className="text-center mb-3">
                             <a
-                                href="http://localhost:8000/password-reset/"
+                                href={`${API_BASE_URL}/password-reset/`}
                                 className="auth-link small"
                             >
                                 Forgot Password?

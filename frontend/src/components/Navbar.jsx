@@ -1,3 +1,4 @@
+import API_BASE_URL from '../api'
 import {Link, useLocation, useNavigate} from 'react-router'
 import {useEffect, useState} from "react";
 
@@ -9,7 +10,7 @@ function Navbar() {
     useEffect(() => {
         const fetchUser = async () => {
             try {
-                const response = await fetch("http://localhost:8000/api/user/", {
+                const response = await fetch(`${API_BASE_URL}/api/user/`, {
                     credentials: "include"
                 })
 
@@ -30,7 +31,7 @@ function Navbar() {
     const handleLogout = async () => {
         try {
             // First, obtain the CSRF cookie
-            await fetch("http://localhost:8000/api/csrf/", {
+            await fetch(`${API_BASE_URL}/api/csrf/`, {
                 credentials: "include"
             })
 
@@ -41,7 +42,7 @@ function Navbar() {
                 ?.split("=")[1]
 
             // Send the logout request
-            const response = await fetch("http://localhost:8000/api/logout/", {
+            const response = await fetch(`${API_BASE_URL}/api/logout/`, {
                 method: "POST", credentials: "include", headers: {
                     "Content-Type": "application/json", "X-CSRFToken": csrfToken
                 }

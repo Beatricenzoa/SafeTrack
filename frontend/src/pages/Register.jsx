@@ -1,3 +1,4 @@
+import API_BASE_URL from '../api'
 import {Link, useNavigate} from 'react-router'
 import {useState} from "react";
 
@@ -17,7 +18,7 @@ function Register() {
         setMessage("")
 
         try {
-            const response = await fetch("http://localhost:8000/api/register/", {
+            const response = await fetch(`${API_BASE_URL}/api/register/`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

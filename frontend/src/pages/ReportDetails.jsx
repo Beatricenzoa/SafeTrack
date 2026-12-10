@@ -1,3 +1,4 @@
+import API_BASE_URL from '../api'
 import {useEffect, useState} from "react";
 import {useLocation, useNavigate, useParams} from "react-router";
 
@@ -34,7 +35,7 @@ function ReportDetails() {
         const fetchReport = async () => {
             try {
                 const response = await fetch(
-                    `http://localhost:8000/api/reports/${id}/`,
+                    `${API_BASE_URL}/api/reports/${id}/`,
                     {credentials: "include"}
                 );
 
@@ -71,7 +72,7 @@ function ReportDetails() {
         const fetchUser = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:8000/api/user/",
+                    `${API_BASE_URL}/api/user/`,
                     {credentials: "include"}
                 );
 
@@ -82,7 +83,7 @@ function ReportDetails() {
 
                     if (data.is_safety_officer) {
                         const employeeResponse = await fetch(
-                            "http://localhost:8000/api/employees/",
+                            `${API_BASE_URL}/api/employees/`,
                             {credentials: "include"}
                         );
 
@@ -106,7 +107,7 @@ function ReportDetails() {
         setUpdateError("");
 
         try {
-            await fetch("http://localhost:8000/api/csrf/", {
+            await fetch(`${API_BASE_URL}/api/csrf/`, {
                 credentials: "include"
             });
 
@@ -121,7 +122,7 @@ function ReportDetails() {
             }
 
             const response = await fetch(
-                `http://localhost:8000/api/reports/${id}/update/`,
+                `${API_BASE_URL}/api/reports/${id}/update/`,
                 {
                     method: "PATCH",
                     credentials: "include",
@@ -151,7 +152,7 @@ function ReportDetails() {
         setAssignError("");
 
         try {
-            await fetch("http://localhost:8000/api/csrf/", {
+            await fetch(`${API_BASE_URL}/api/csrf/`, {
                 credentials: "include"
             });
 
@@ -166,7 +167,7 @@ function ReportDetails() {
             }
 
             const response = await fetch(
-                `http://localhost:8000/api/reports/${id}/update/`,
+                `${API_BASE_URL}/api/reports/${id}/update/`,
                 {
                     method: "PATCH",
                     credentials: "include",
@@ -204,7 +205,7 @@ function ReportDetails() {
         }
 
         try {
-            await fetch("http://localhost:8000/api/csrf/", {
+            await fetch(`${API_BASE_URL}/api/csrf/`, {
                 credentials: "include"
             });
 
@@ -214,7 +215,7 @@ function ReportDetails() {
                 ?.split("=")[1];
 
             const response = await fetch(
-                `http://localhost:8000/api/reports/${id}/delete/`,
+                `${API_BASE_URL}/api/reports/${id}/delete/`,
                 {
                     method: "DELETE",
                     credentials: "include",
@@ -238,7 +239,7 @@ function ReportDetails() {
         setUpdateError("");
 
         try {
-            await fetch("http://localhost:8000/api/csrf/", {
+            await fetch(`${API_BASE_URL}/api/csrf/`, {
                 credentials: "include"
             });
 
@@ -253,7 +254,7 @@ function ReportDetails() {
             }
 
             const response = await fetch(
-                `http://localhost:8000/api/reports/${id}/update/`,
+                `${API_BASE_URL}/api/reports/${id}/update/`,
                 {
                     method: "PATCH",
                     credentials: "include",
