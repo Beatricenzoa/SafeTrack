@@ -8,6 +8,8 @@ The system provides employees with a simple way to submit safety reports while e
 
 **Backend API:** https://safetrack-backend-d5ba.onrender.com/
 
+**GitHub Repository:** https://github.com/Beatricenzoa/SafeTrack
+
 ## 1. Project Objectives
 
 - Simplify workplace hazard and incident reporting.
@@ -245,7 +247,7 @@ SafeTrack uses email configuration for password reset functionality.
 
 Configure your Gmail account using a Google App Password rather than your normal Gmail password.
 
-Keep all email credentials inside the backend `.env` file.
+Keep all email credentials inside the backend `.env` file or the appropriate production environment variables.
 
 ## 8. Database Configuration
 
@@ -284,7 +286,7 @@ python manage.py migrate && gunicorn safetrack.wsgi:application
 
 Configure the required environment variables in Render rather than committing credentials to GitHub.
 
-Examples include:
+Backend environment variables include:
 
 - `DATABASE_URL`
 - `DJANGO_SECRET_KEY`
