@@ -36,7 +36,7 @@ function Profile() {
                 } else {
                     setError(data.detail || "Failed to load profile.");
                 }
-            } catch (error) {
+            } catch  {
                 setError("Unable to connect to the server.");
             } finally {
                 setLoading(false);
@@ -148,7 +148,7 @@ function Profile() {
                     "Failed to update your profile."
                 );
             }
-        } catch (error) {
+        } catch {
             setError("Unable to connect to the server.");
         } finally {
             setSaving(false);

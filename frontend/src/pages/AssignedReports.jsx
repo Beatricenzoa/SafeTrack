@@ -25,7 +25,7 @@ function AssignedReports() {
                     setError("Failed to load assigned reports.");
                 }
 
-            } catch (error) {
+            } catch {
                 setError("Unable to connect to the server.");
             } finally {
                 setLoading(false);

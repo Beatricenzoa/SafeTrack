@@ -49,7 +49,7 @@ function AllReports() {
                     setError("Failed to retrieve reports.");
                 }
 
-            } catch (error) {
+            } catch  {
                 setError("Unable to connect to the server.");
             } finally {
                 setLoading(false);

@@ -20,3 +20,10 @@ dist/
 # Operating system
 .DS_Store
 Thumbs.db
+# Environment files
+.env.*
+!.env.example
+
+# Build and test files
+.coverage
+.pytest_cache/

@@ -24,7 +24,7 @@ function MyReports() {
                     setError("Failed to retrieve your reports.");
                 }
 
-            } catch (error) {
+            } catch {
                 setError("Unable to connect to the server.");
             } finally {
                 setLoading(false);

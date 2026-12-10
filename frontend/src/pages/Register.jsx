@@ -1,7 +1,8 @@
-import {Link} from 'react-router'
+import {Link, useNavigate} from 'react-router'
 import {useState} from "react";
 
 function Register() {
+    const navigate = useNavigate()
     const [showPassword, setShowPassword] = useState(false)
     const [formData, setFormData] = useState({
         first_name: "",
@@ -12,30 +13,35 @@ function Register() {
     })
     const [message, setMessage] = useState("")
     const handleSubmit = async (e) => {
-    e.preventDefault()
+        e.preventDefault()
+        setMessage("")
 
-    try {
-        const response = await fetch("http://localhost:8000/api/login/", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(formData)
-        })
+        try {
+            const response = await fetch("http://localhost:8000/api/register/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            })
 
-        const data = await response.json()
+            const data = await response.json()
 
-        if (response.ok) {
-            setMessage(data.message)
-        } else {
-            const errors = Object.values(data).flat()
-            setMessage(errors[0] || "Registration failed. Please check your details.")
+            if (response.ok) {
+                navigate("/login", {
+                    state: {
+                        message: "Account created successfully! Please log in."
+                    }
+                })
+            } else {
+                const errors = Object.values(data).flat()
+                setMessage(errors[0] || "Registration failed. Please check your details.")
+            }
+
+        } catch {
+            setMessage("Unable to connect to the server. Please try again.")
         }
-
-    } catch (error) {
-        setMessage("Unable to connect to the server. Please try again.")
     }
-}
 
     return (
         <div className="row justify-content-center mb-5">
@@ -58,8 +64,9 @@ function Register() {
                         )}
                         <div className="row">
                             <div className="col-md-6 mb-3">
-                                <label className="form-label">First Name</label>
+                                <label htmlFor="first_name" className="form-label">First Name</label>
                                 <input
+                                    id="first_name"
                                     type="text"
                                     className="form-control"
                                     placeholder="Enter your first name"
@@ -73,8 +80,9 @@ function Register() {
                             </div>
 
                             <div className="col-md-6 mb-3">
-                                <label className="form-label">Last Name</label>
+                                <label htmlFor="last_name" className="form-label">Last Name</label>
                                 <input
+                                    id="last_name"
                                     type="text"
                                     className="form-control"
                                     placeholder="Enter your last name"
@@ -90,8 +98,9 @@ function Register() {
 
 
                         <div className="mb-3">
-                            <label className="form-label">Email Address</label>
+                            <label htmlFor="email" className="form-label">Email Address</label>
                             <input
+                                id="email"
                                 type="email"
                                 className="form-control"
                                 placeholder="Enter your email address"
@@ -102,8 +111,9 @@ function Register() {
                         </div>
 
                         <div className="mb-3">
-                            <label className="form-label">Username</label>
+                            <label htmlFor="username" className="form-label">Username</label>
                             <input
+                                id="username"
                                 type="text"
                                 className="form-control"
                                 placeholder="Choose a username"
@@ -115,10 +125,11 @@ function Register() {
 
 
                         <div className="mb-3">
-                            <label className="form-label">Password</label>
+                            <label htmlFor="password" className="form-label">Password</label>
 
                             <div className="input-group">
                                 <input
+                                    id="password"
                                     type={showPassword ? "text" : "password"}
                                     className="form-control"
                                     placeholder="Create a password"
@@ -128,6 +139,7 @@ function Register() {
                                 />
 
                                 <button
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
                                     className="btn password-toggle"
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}

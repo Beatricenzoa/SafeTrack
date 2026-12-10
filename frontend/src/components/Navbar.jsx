@@ -20,7 +20,7 @@ function Navbar() {
                     setUser(null)
                 }
 
-            } catch (error) {
+            } catch {
                 setUser(null)
             }
         }
@@ -42,11 +42,8 @@ function Navbar() {
 
             // Send the logout request
             const response = await fetch("http://localhost:8000/api/logout/", {
-                method: "POST",
-                credentials: "include",
-                headers: {
-                    "Content-Type": "application/json",
-                    "X-CSRFToken": csrfToken
+                method: "POST", credentials: "include", headers: {
+                    "Content-Type": "application/json", "X-CSRFToken": csrfToken
                 }
             })
 
@@ -56,138 +53,127 @@ function Navbar() {
                 alert("Logout failed. Please try again.")
             }
 
-        } catch (error) {
+        } catch {
             alert("Unable to connect to the server.")
         }
     }
-    return (
-        <nav className="navbar navbar-expand-lg navbar-dark custom-navbar">
-            <div className="container">
+    return (<nav className="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+        <div className="container">
+            <Link className="navbar-brand fw-bold d-flex align-items-center" to="/">
+                    <span className="logo-icon me-2">
+                       <i className="bi bi-shield-check"></i>
+                    </span>
+                SafeTrack
+            </Link>
+            <button
+                className="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+            >
+                <span className="navbar-toggler-icon"></span>
+            </button>
 
-                <Link className="navbar-brand fw-bold" to="/">
-                    SafeTrack
-                </Link>
+            <div className="collapse navbar-collapse" id="navbarMenu">
+                <ul className="navbar-nav ms-auto align-items-lg-center">
 
-                <button
-                    className="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarMenu"
-                >
-                    <span className="navbar-toggler-icon"></span>
-                </button>
+                    <li className="nav-item">
+                        <Link className="nav-link" to="/">
+                            Dashboard
+                        </Link>
+                    </li>
 
-                <div className="collapse navbar-collapse" id="navbarMenu">
-                    <ul className="navbar-nav ms-auto align-items-lg-center">
+                    {/* Reports dropdown */}
+                    <li className="nav-item dropdown">
+                        <a
+                            className="nav-link dropdown-toggle"
+                            href="#"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                        >
+                            Reports
+                        </a>
 
-                        <li className="nav-item">
-                            <Link className="nav-link" to="/">
-                                Dashboard
-                            </Link>
-                        </li>
+                        <ul className="dropdown-menu">
+                            <li>
+                                <Link className="dropdown-item" to="/submit-report">
+                                    Submit Report
+                                </Link>
+                            </li>
+                            <li>
+                                <Link className="dropdown-item" to="/my-reports">
+                                    My Reports
+                                </Link>
+                            </li>
+                            <li>
+                                <Link className="dropdown-item" to="/assigned-reports">
+                                    Assigned to Me
+                                </Link>
+                            </li>
+                            {user?.is_safety_officer && (<li>
+                                <Link className="dropdown-item" to="/all-reports">
+                                    All Reports
+                                </Link>
+                            </li>)}
+                        </ul>
+                    </li>
 
-                        {/* Reports dropdown */}
-                        <li className="nav-item dropdown">
-                            <a
-                                className="nav-link dropdown-toggle"
-                                href="#"
-                                role="button"
-                                data-bs-toggle="dropdown"
-                            >
-                                Reports
-                            </a>
+                    {/* Account dropdown */}
+                    <li className="nav-item dropdown">
 
-                            <ul className="dropdown-menu">
-                                <li>
-                                    <Link className="dropdown-item" to="/submit-report">
-                                        Submit Report
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link className="dropdown-item" to="/my-reports">
-                                        My Reports
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link className="dropdown-item" to="/assigned-reports">
-                                        Assigned to Me
-                                    </Link>
-                                </li>
-                                {user?.is_safety_officer && (
-                                    <li>
-                                        <Link className="dropdown-item" to="/all-reports">
-                                            All Reports
-                                        </Link>
-                                    </li>
-                                )}
-                            </ul>
-                        </li>
-
-                        {/* Account dropdown */}
-                        <li className="nav-item dropdown">
-
-                            <a
-                                className="nav-link dropdown-toggle d-flex align-items-center gap-2"
-                                href="#"
-                                role="button"
-                                data-bs-toggle="dropdown"
-                                aria-expanded="false"
-                            >
-                                {user ? (
-                                    <span className="user-account">
+                        <a
+                            className="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                            href="#"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                        >
+                            {user ? (<span className="user-account">
                                         <span className="user-initials">{initials}</span>
                                         <span>{user.first_name}</span>
-                                    </span>
-                                ) : (
-                                    "Account"
-                                )}
-                            </a>
+                                    </span>) : ("Account")}
+                        </a>
 
-                            <ul className="dropdown-menu dropdown-menu-end">
+                        <ul className="dropdown-menu dropdown-menu-end">
 
-                                {user ? (
-                                    <>
-                                        <li>
-                                            <Link className="dropdown-item" to="/profile">
-                                                My Profile
-                                            </Link>
-                                        </li>
+                            {user ? (<>
+                                <li>
+                                    <Link className="dropdown-item" to="/profile">
+                                        My Profile
+                                    </Link>
+                                </li>
 
-                                        <li>
-                                            <button
-                                                className="dropdown-item"
-                                                onClick={handleLogout}
-                                            >
-                                                Logout
-                                            </button>
-                                        </li>
-                                    </>
-                                ) : (
-                                    <>
-                                        <li>
-                                            <Link className="dropdown-item" to="/login">
-                                                Login
-                                            </Link>
-                                        </li>
+                                <li>
+                                    <button
+                                        className="dropdown-item"
+                                        onClick={handleLogout}
+                                    >
+                                        Logout
+                                    </button>
+                                </li>
+                            </>) : (<>
+                                <li>
+                                    <Link className="dropdown-item" to="/login">
+                                        Login
+                                    </Link>
+                                </li>
 
-                                        <li>
-                                            <Link className="dropdown-item" to="/register">
-                                                Register
-                                            </Link>
-                                        </li>
-                                    </>
-                                )}
+                                <li>
+                                    <Link className="dropdown-item" to="/register">
+                                        Register
+                                    </Link>
+                                </li>
+                            </>)}
 
-                            </ul>
+                        </ul>
 
-                        </li>
+                    </li>
 
-                    </ul>
-                </div>
-
+                </ul>
             </div>
-        </nav>
-    )
+
+        </div>
+    </nav>)
 }
 
 export default Navbar

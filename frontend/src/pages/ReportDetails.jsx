@@ -11,14 +11,14 @@ function ReportDetails() {
     const [isEditing, setIsEditing] = useState(false);
     const [currentUserId, setCurrentUserId] = useState(null);
 
-
     const [formData, setFormData] = useState({
         title: "",
         report_type: "",
         category: "",
         location: "",
         priority: "",
-        description: ""
+        description: "",
+        status: ""
     });
 
     const [updateError, setUpdateError] = useState("");
@@ -50,13 +50,14 @@ function ReportDetails() {
                         category: data.category,
                         location: data.location,
                         priority: data.priority,
-                        description: data.description
+                        description: data.description,
+                        status: data.status
                     });
                 } else {
                     setError("Failed to retrieve report details.");
                 }
 
-            } catch (error) {
+            } catch {
                 setError("Unable to connect to the server.");
             } finally {
                 setLoading(false);
@@ -93,7 +94,7 @@ function ReportDetails() {
                     }
                 }
 
-            } catch (error) {
+            } catch {
                 console.log("Unable to retrieve user details.");
             }
         };
@@ -141,7 +142,7 @@ function ReportDetails() {
                 setUpdateError("Failed to update report.");
             }
 
-        } catch (error) {
+        } catch {
             setUpdateError("Unable to connect to the server. Please try again.");
         }
     };
@@ -188,7 +189,7 @@ function ReportDetails() {
                 setAssignError("Failed to assign report.");
             }
 
-        } catch (error) {
+        } catch {
             setAssignError("Unable to connect to the server.");
         }
     };
@@ -229,7 +230,7 @@ function ReportDetails() {
                 alert("Failed to delete report.");
             }
 
-        } catch (error) {
+        } catch {
             alert("Unable to connect to the server.");
         }
     };
@@ -278,7 +279,7 @@ function ReportDetails() {
                 );
             }
 
-        } catch (error) {
+        } catch {
             setUpdateError("Unable to connect to the server.");
         }
     };
@@ -387,6 +388,21 @@ function ReportDetails() {
                                     <option value="High">High</option>
                                 </select>
                             </div>
+                            <div className="mb-3">
+                                <label className="form-label">Report Status</label>
+                                <select
+                                    className="form-select"
+                                    value={formData.status}
+                                    onChange={(e) => setFormData({
+                                        ...formData,
+                                        status: e.target.value
+                                    })}
+                                >
+                                    <option value="Pending">Pending</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Resolved">Resolved</option>
+                                </select>
+                            </div>
 
                             <div className="mb-3">
                                 <label className="form-label">Description</label>
@@ -421,7 +437,8 @@ function ReportDetails() {
                                         category: report.category,
                                         location: report.location,
                                         priority: report.priority,
-                                        description: report.description
+                                        description: report.description,
+                                        status: report.status
                                     });
                                 }}
                             >
@@ -516,7 +533,6 @@ function ReportDetails() {
                                         </ul>
                                     </div>
                                 )}
-
                                 {!isSafetyOfficer && report.assigned_to === currentUserId && (
                                     <button
                                         type="button"
@@ -647,7 +663,8 @@ function ReportDetails() {
 
             </div>
         </div>
-    );
+    )
+        ;
 }
 
 export default ReportDetails;

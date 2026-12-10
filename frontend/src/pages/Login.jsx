@@ -1,4 +1,4 @@
-import {Link, useNavigate} from 'react-router'
+import {Link, useLocation, useNavigate} from 'react-router'
 import {useState} from "react";
 
 function Login() {
@@ -9,8 +9,12 @@ function Login() {
         password: ""
     })
     const [message, setMessage] = useState("")
+    const location = useLocation()
+
+    const successMessage = location.state?.message
     const handleSubmit = async (e) => {
         e.preventDefault()
+        setMessage("")
         try {
             const response = await fetch("http://localhost:8000/api/login/", {
                 credentials: "include",
@@ -24,12 +28,11 @@ function Login() {
             const data = await response.json()
 
             if (response.ok) {
-                setMessage(data.message)
                 navigate("/")
             } else {
-                setMessage(data.error)
+                setMessage(data.error || "Invalid username or password.")
             }
-        } catch (error) {
+        } catch {
             setMessage("Unable to connect to the server. Please try again.")
         }
     }
@@ -47,16 +50,17 @@ function Login() {
                     </div>
 
                     <form onSubmit={handleSubmit}>
-                        {message && (
-                            <div className="alert alert-info text-center">
-                                {message}
+                        {(successMessage || message) && (
+                            <div className={`alert ${successMessage ? "alert-success" : "alert-danger"} text-center`}>
+                                {successMessage || message}
                             </div>
                         )}
                         <div className="mb-3">
-                            <label className="form-label">
+                            <label htmlFor="username" className="form-label">
                                 Username
                             </label>
                             <input
+                                id="username"
                                 type="text"
                                 className="form-control"
                                 placeholder="Enter your username"
@@ -67,11 +71,12 @@ function Login() {
                         </div>
 
                         <div className="mb-3">
-                            <label className="form-label">
+                            <label htmlFor="password" className="form-label">
                                 Password
                             </label>
                             <div className="input-group">
                                 <input
+                                    id="password"
                                     type={showPassword ? "text" : "password"}
                                     className="form-control"
                                     placeholder="Enter your password"
@@ -83,6 +88,7 @@ function Login() {
                                 <button
                                     className="btn password-toggle"
                                     type="button"
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
                                     onClick={() => setShowPassword(!showPassword)}
                                 >
                                     <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>

@@ -1,37 +1,42 @@
+
 /* SafeTrack Brand Colours */
 :root {
-  --primary: #142D4E;
-  --secondary: #17A6A1;
-  --background: #F4F7FA;
-  --white: #FFFFFF;
-  --text: #263445;
+    --primary: #142D4E;
+    --secondary: #17A6A1;
+    --background: #F4F7FA;
+    --white: #FFFFFF;
+    --text: #263445;
 }
 
-/* Navigation bar */
+/* Navigation Bar */
 .custom-navbar {
-  background-color: var(--primary);
+    background-color: var(--primary);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    z-index: 1030;
 }
 
 .custom-navbar .navbar-brand {
-  color: var(--white);
-  font-weight: 700;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.3px;
 }
 
 .custom-navbar .nav-link {
     color: #E0E8F0;
+    font-weight: 500;
+    padding: 10px 14px !important;
     transition: color 0.3s ease;
 }
 
 .custom-navbar .nav-link:hover,
 .custom-navbar .nav-link:focus {
-    color: #17A6A1;
+    color: var(--secondary);
 }
 
-
 /* Navbar Dropdowns */
-
 .custom-navbar .dropdown-menu {
-    background-color: #FFFFFF;
+    background-color: var(--white);
     border: none;
     border-radius: 8px;
     padding: 8px;
@@ -39,7 +44,7 @@
 }
 
 .custom-navbar .dropdown-item {
-    color: #263445;
+    color: var(--text);
     padding: 9px 14px;
     border-radius: 5px;
     transition: all 0.2s ease;
@@ -47,11 +52,23 @@
 
 .custom-navbar .dropdown-item:hover {
     background-color: #EAF5F5;
-    color: #17A6A1;
+    color: var(--secondary);
 }
 
-/* User account in navbar */
+/* Logo */
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: var(--secondary);
+    color: white;
+    border-radius: 9px;
+    font-size: 20px;
+}
 
+/* User Account in Navbar */
 .user-account {
     display: flex;
     align-items: center;
@@ -71,28 +88,25 @@
     font-weight: 600;
 }
 
-/* Main application layout */
-
+/* Main Application Layout */
 .app-container {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .app-container > .container {
-  flex: 1;
+    flex: 1;
 }
 
 /* Footer */
-
 .custom-footer {
-  background-color: var(--primary);
-  color: var(--white);
-  font-size: 14px;
+    background-color: var(--primary);
+    color: var(--white);
+    font-size: 14px;
 }
 
 /* Custom Buttons */
-
 .custom-btn {
     background-color: var(--secondary);
     color: #FFFFFF;
@@ -104,8 +118,8 @@
     background-color: #128783;
     color: #FFFFFF;
 }
- /* Authentication Links */
 
+/* Authentication Links */
 .auth-link {
     color: var(--primary);
     text-decoration: none;
@@ -124,6 +138,10 @@
     box-shadow: 0 0 0 3px rgba(23, 166, 161, 0.2);
 }
 
+.input-group .form-control {
+    border-right: none;
+}
+
 .input-group .form-control:focus {
     box-shadow: none;
     border-color: var(--secondary);
@@ -131,9 +149,6 @@
 
 .input-group:focus-within .password-toggle {
     border-color: var(--secondary);
-}
-.input-group .form-control {
-    border-right: none;
 }
 
 .password-toggle {
@@ -144,6 +159,7 @@
     border-radius: 0 6px 6px 0;
     padding: 0 14px;
 }
+
 .password-toggle:hover,
 .password-toggle:focus {
     background-color: #FFFFFF !important;
@@ -151,6 +167,8 @@
     border-color: #DEE2E6;
     box-shadow: none;
 }
+
+/* Report Description */
 .report-description {
     display: -webkit-box;
     -webkit-line-clamp: 2;

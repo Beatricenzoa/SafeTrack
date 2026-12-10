@@ -55,7 +55,6 @@ function SubmitReport() {
                 body: JSON.stringify(formData)
             })
 
-            const data = await response.json()
 
             if (response.ok) {
                 setMessage("Report submitted successfully!")
@@ -78,8 +77,7 @@ function SubmitReport() {
             } else {
                 setMessage("Failed to submit report. Please check your details and try again.")
             }
-        } catch
-            (error) {
+        } catch {
             setMessage("Unable to connect to the server. Please try again.")
         }
     }

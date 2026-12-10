@@ -40,7 +40,7 @@ function Dashboard() {
                     setError(data.error || "Failed to load reports.");
                 }
 
-            } catch (error) {
+            } catch {
                 setError("Unable to connect to the server.");
             } finally {
                 setLoading(false);
@@ -239,52 +239,87 @@ function Dashboard() {
                             No reports have been submitted yet.
                         </p>
                     ) : (
-                        <div className="table-responsive">
-                            <table className="table table-hover align-middle">
-                                <thead>
-                                <tr>
-                                    <th>Title</th>
-                                    <th>Type</th>
-                                    <th>Status</th>
-                                    <th>Date Reported</th>
-                                    <th></th>
-                                </tr>
-                                </thead>
-
-                                <tbody>
-                                {recentReports.map(report => (
-                                    <tr key={report.id}>
-                                        <td>{report.title}</td>
-
-                                        <td>{report.report_type}</td>
-
-                                        <td>
-                                                <span className={`badge ${
-                                                    report.status === "Pending"
-                                                        ? "bg-warning text-dark"
-                                                        : report.status === "In Progress"
-                                                            ? "bg-primary"
-                                                            : "bg-success"
-                                                }`}>
-                                                    {report.status}
-                                                </span>
-                                        </td>
-
-                                        <td>{formatDate(report.date_reported)}</td>
-
-                                        <td>
-                                            <button
-                                                className="btn btn-sm btn-outline-primary"
-                                                onClick={() => navigate(`/reports/${report.id}`)}
-                                            >
-                                                View
-                                            </button>
-                                        </td>
+                        <>
+                            {/* Desktop table */}
+                            <div className="table-responsive d-none d-md-block">
+                                <table className="table table-hover align-middle">
+                                    <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Date Reported</th>
+                                        <th></th>
                                     </tr>
+                                    </thead>
+
+                                    <tbody>
+                                    {recentReports.map(report => (
+                                        <tr key={report.id}>
+                                            <td>{report.title}</td>
+                                            <td>{report.report_type}</td>
+                                            <td>
+                            <span className={`badge ${
+                                report.status === "Pending"
+                                    ? "bg-warning text-dark"
+                                    : report.status === "In Progress"
+                                        ? "bg-primary"
+                                        : "bg-success"
+                            }`}>
+                                {report.status}
+                            </span>
+                                            </td>
+                                            <td>{formatDate(report.date_reported)}</td>
+                                            <td>
+                                                <button
+                                                    className="btn btn-sm btn-outline-primary"
+                                                    onClick={() => navigate(`/reports/${report.id}`)}
+                                                >
+                                                    View
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {/* Mobile cards */}
+                            <div className="d-md-none">
+                                {recentReports.map(report => (
+                                    <div key={report.id} className="border rounded p-3 mb-3">
+                                        <h6 className="fw-bold mb-2">{report.title}</h6>
+
+                                        <p className="text-muted small mb-2">
+                                            {report.report_type}
+                                        </p>
+
+                                        <div className="mb-2">
+                    <span className={`badge ${
+                        report.status === "Pending"
+                            ? "bg-warning text-dark"
+                            : report.status === "In Progress"
+                                ? "bg-primary"
+                                : "bg-success"
+                    }`}>
+                        {report.status}
+                    </span>
+                                        </div>
+
+                                        <p className="text-muted small mb-3">
+                                            Date Reported: {formatDate(report.date_reported)}
+                                        </p>
+
+                                        <button
+                                            className="btn btn-sm btn-outline-primary w-100"
+                                            onClick={() => navigate(`/reports/${report.id}`)}
+                                        >
+                                            View Report
+                                        </button>
+                                    </div>
                                 ))}
-                                </tbody>
-                            </table>
-                        </div>
+                            </div>
+                        </>
                     )}
 
                 </div>
