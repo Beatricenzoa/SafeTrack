@@ -4,10 +4,6 @@ SafeTrack is a web-based workplace safety reporting and tracking system designed
 
 The system provides employees with a simple way to submit safety reports while enabling Safety Officers and administrators to manage reports, assign responsibilities and monitor their progress.
 
-**Live Application:** https://safetrack-frontend-ap3a.onrender.com/
-
-**Backend API:** https://safetrack-backend-d5ba.onrender.com/
-
 **GitHub Repository:** https://github.com/Beatricenzoa/SafeTrack
 
 ## 1. Project Objectives
@@ -80,10 +76,9 @@ The system provides employees with a simple way to submit safety reports while e
 
 ### Database
 - SQLite – Local development.
-- PostgreSQL – Production deployment.
+- PostgreSQL – Planned for future production deployment.
 
-### Deployment and Development Tools
-- Render
+### Development Tools
 - Git and GitHub
 - PyCharm
 - Visual Studio Code
@@ -239,94 +234,46 @@ export default API_BASE_URL
 
 For local development, the application uses the local Django server by default.
 
-For production, configure the `VITE_API_URL` environment variable with the deployed backend URL.
-
 ## 7. Email Configuration
 
 SafeTrack uses email configuration for password reset functionality.
 
 Configure your Gmail account using a Google App Password rather than your normal Gmail password.
 
-Keep all email credentials inside the backend `.env` file or the appropriate production environment variables.
+Keep all email credentials inside the backend `.env` file.
 
 ## 8. Database Configuration
 
-SafeTrack uses different databases depending on the environment:
-
-- **Development:** SQLite.
-- **Production:** PostgreSQL.
+SafeTrack currently uses SQLite for local development.
 
 Django database migrations are managed through Django's migration system.
 
-The production database connection is configured using the `DATABASE_URL` environment variable.
+PostgreSQL is planned for future production deployment.
 
-## 9. Deployment
-
-SafeTrack is deployed using Render.
-
-### Frontend Deployment
-
-- Service type: Static Site
-- Root directory: `frontend`
-- Build command: `npm install && npm run build`
-- Publish directory: `dist`
-
-### Backend Deployment
-
-- Service type: Web Service
-- Root directory: `backend`
-- Runtime: Python
-- Start command:
-
-```bash
-python manage.py migrate && gunicorn safetrack.wsgi:application
-```
-
-### Production Environment Variables
-
-Configure the required environment variables in Render rather than committing credentials to GitHub.
-
-Backend environment variables include:
-
-- `DATABASE_URL`
-- `DJANGO_SECRET_KEY`
-- `DEBUG`
-- `EMAIL_HOST_USER`
-- `EMAIL_HOST_PASSWORD`
-- `ALLOWED_HOSTS`
-- `CSRF_TRUSTED_ORIGINS`
-
-The frontend also requires:
-
-```env
-VITE_API_URL=https://safetrack-backend-d5ba.onrender.com
-```
-
-The backend must allow the deployed frontend origin through its CORS and CSRF trusted-origin settings.
-
-## 10. Future Improvements
+## 9. Future Improvements
 
 Potential enhancements beyond the current MVP include:
 
-- Organisation-specific accounts and subscription packages.
+- Organisation-specific accounts.
 - Department and worksite management.
 - Phone and email OTP authentication.
 - Additional reporting and analytics features.
+- Production deployment and hosting.
 
 These enhancements are planned for future development and are not part of the current MVP.
 
-## 11. Project Status
+## 10. Project Status
 
-**Status: MVP Completed – Deployed on Render**
+**Status: MVP Completed – Local Development Version**
 
-SafeTrack currently provides core workplace hazard and incident reporting, report management, role-based permissions and user account functionality.
+SafeTrack provides core workplace hazard and incident reporting, report management, role-based permissions and user account functionality.
 
-The application is deployed with a React frontend, Django REST Framework backend and PostgreSQL production database.
+The application is built using a React frontend and Django REST Framework backend, with SQLite for local development.
 
-## 12. Author
+Production deployment and hosting are planned as future improvements.
+
+## 11. Author
 
 Developed as a workplace safety reporting and tracking project.
 
 **GitHub:** https://github.com/Beatricenzoa/SafeTrack
-
-**Live Application:** https://safetrack-frontend-ap3a.onrender.com/
